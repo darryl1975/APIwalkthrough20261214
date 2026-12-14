@@ -40,7 +40,7 @@ public class UserPhotoController {
         return photoResponses;
     }
 
-    @GetMapping("/{userId}")
+    @GetMapping("")
     @Operation(summary = "List user photos")
     public List<PhotoResponse> list(@PathVariable Long userId) {
         userService.findById(userId);
