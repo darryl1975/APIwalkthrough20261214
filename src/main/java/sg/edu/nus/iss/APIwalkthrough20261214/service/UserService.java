@@ -12,6 +12,7 @@ import sg.edu.nus.iss.APIwalkthrough20261214.exception.UserNotFoundException;
 import sg.edu.nus.iss.APIwalkthrough20261214.repository.UserRepository;
 
 @Service
+@Transactional
 public class UserService {
 
     private final UserRepository userRepository;

@@ -2,6 +2,7 @@ package sg.edu.nus.iss.APIwalkthrough20261214.domain;
 
 import jakarta.persistence.*;
 
+@Entity
 public class User {
     
     @Id
