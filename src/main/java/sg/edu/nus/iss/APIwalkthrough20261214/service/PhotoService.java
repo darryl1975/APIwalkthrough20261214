@@ -78,26 +78,26 @@ public class PhotoService {
         }
     }
 
-    public Photo load(Long userId, String photoId) {
+    public Photo load(Long userId, Long photoId) {
         return toPhoto(locate(userId, photoId));
     }
 
-    public void delete(Long userId, String photoId) {
-        try {
-            Files.delete(locate(userId, photoId));
-        } catch (IOException e) {
-            throw new UncheckedIOException("Could not delete photo", e);
-        }
-    }
+    // public void delete(Long userId, String photoId) {
+    //     try {
+    //         Files.delete(locate(userId, photoId));
+    //     } catch (IOException e) {
+    //         throw new UncheckedIOException("Could not delete photo", e);
+    //     }
+    // }
 
     /** Removes all of a user's photos. */
-    public void deleteAll(Long userId) {
-        try {
-            FileSystemUtils.deleteRecursively(userDir(userId));
-        } catch (IOException e) {
-            throw new UncheckedIOException("Could not delete photos", e);
-        }
-    }
+    // public void deleteAll(Long userId) {
+    //     try {
+    //         FileSystemUtils.deleteRecursively(userDir(userId));
+    //     } catch (IOException e) {
+    //         throw new UncheckedIOException("Could not delete photos", e);
+    //     }
+    // }
 
     private Path userDir(Long userId) {
         return photoDir.resolve(String.valueOf(userId));
